@@ -1,0 +1,239 @@
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ОНИКС ДУБРАВА — Жилой комплекс в Белгороде</title>
+    <!-- Подключаем Tailwind для быстрой стилизации (нужен интернет для загрузки один раз, потом кешируется) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700;800&display=swap');
+        body { font-family: 'Inter', sans-serif; scroll-behavior: smooth; }
+        .bg-graphite { background-color: #1a1a1a; }
+        .text-accent { color: #f97316; }
+        .bg-accent { background-color: #f97316; }
+        .bg-accent:hover { background-color: #ea580c; }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-900">
+
+    <!-- Header -->
+    <header class="fixed w-full z-50 bg-white/90 backdrop-blur-md border-b border-gray-200">
+        <div class="max-w-7xl mx-auto px-4 h-20 flex justify-between items-center">
+            <div class="flex items-center gap-2">
+                <div class="w-10 h-10 bg-graphite flex items-center justify-center rounded-lg">
+                    <span class="text-white font-bold text-xl">О</span>
+                </div>
+                <span class="font-extrabold text-2xl tracking-tighter uppercase">Оникс <span class="text-accent">Дубрава</span></span>
+            </div>
+            <div class="hidden md:flex items-center gap-8">
+                <a href="#catalog" class="font-medium hover:text-accent transition">Выбрать квартиру</a>
+                <a href="#finance" class="font-medium hover:text-accent transition">Ипотека и Трейд-ин</a>
+                <div class="text-right">
+                    <p class="text-sm text-gray-500">Отдел продаж:</p>
+                    <p class="font-bold">+7 (4722) 00-00-00</p>
+                </div>
+                <button onclick="openModal()" class="bg-accent text-white px-6 py-3 rounded-full font-bold shadow-lg transition transform hover:scale-105">Записаться на просмотр</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="pt-32 pb-20 bg-graphite text-white relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 relative z-10">
+            <div class="max-w-3xl">
+                <span class="inline-block bg-accent px-4 py-1 rounded-full text-sm font-bold mb-6">СТАРТ ПРОДАЖ ПЕРВОЙ ОЧЕРЕДИ</span>
+                <h1 class="text-5xl md:text-7xl font-extrabold mb-6 leading-tight">Свой дом в 15 минутах от Белгорода.</h1>
+                <p class="text-xl text-gray-400 mb-10">ЖК Оникс Дубрава: 58 гектар современной застройки, где комфорт города встречается с экологией. Квартиры с готовой отделкой и без.</p>
+                <div class="flex flex-wrap gap-4">
+                    <a href="#catalog" class="bg-accent text-white px-8 py-4 rounded-xl font-bold text-lg hover:shadow-2xl transition">Смотреть планировки</a>
+                    <div class="flex items-center gap-3 px-6 py-4 bg-white/10 rounded-xl border border-white/20">
+                        <span class="text-3xl font-bold text-accent">от 3.2 млн ₽</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Декоративный элемент (имитация фото ЖК) -->
+        <div class="absolute right-0 top-20 w-1/2 h-full bg-gray-800 hidden lg:block opacity-50" style="clip-path: polygon(20% 0%, 100% 0%, 100% 100%, 0% 100%); background: url('https://images.unsplash.com/photo-1545324418-f1d3c59cd473?auto=format&fit=crop&q=80&w=1000') center/cover;"></div>
+    </section>
+
+    <!-- Urgency Bar -->
+    <div class="bg-accent text-white py-4 overflow-hidden">
+        <div class="flex whitespace-nowrap animate-pulse justify-center gap-20 font-black uppercase tracking-widest">
+            <span>Свободно всего 18 квартир</span>
+            <span class="hidden md:inline">Цены вырастут через 3 дня</span>
+            <span>Успей забронировать студию от 30 000 ₽/мес</span>
+        </div>
+    </div>
+
+    <!-- Video Block -->
+    <section class="py-20 max-w-7xl mx-auto px-4">
+        <div class="grid md:grid-cols-2 gap-10">
+            <div class="relative group cursor-pointer" onclick="openModal()">
+                <div class="aspect-video bg-gray-300 rounded-3xl flex items-center justify-center overflow-hidden border-4 border-white shadow-xl">
+                    <div class="absolute inset-0 bg-black/40 group-hover:bg-black/20 transition"></div>
+                    <span class="relative z-10 bg-white p-5 rounded-full shadow-2xl">▶</span>
+                    <img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=800" class="absolute inset-0 w-full h-full object-cover" alt="Эмоция">
+                </div>
+                <h3 class="mt-4 text-xl font-bold">Утро в Оникс Дубраве (Эмоциональный ролик)</h3>
+            </div>
+            <div class="relative group cursor-pointer" onclick="openModal()">
+                <div class="aspect-video bg-gray-300 rounded-3xl flex items-center justify-center overflow-hidden border-4 border-white shadow-xl">
+                    <div class="absolute inset-0 bg-black/40 group-hover:bg-black/20 transition"></div>
+                    <span class="relative z-10 bg-white p-5 rounded-full shadow-2xl">▶</span>
+                    <img src="https://images.unsplash.com/photo-1503387762-592dea58ef23?auto=format&fit=crop&w=800" class="absolute inset-0 w-full h-full object-cover" alt="Технологии">
+                </div>
+                <h3 class="mt-4 text-xl font-bold">Как мы строим? (Технологии и сроки)</h3>
+            </div>
+        </div>
+    </section>
+
+    <!-- Catalog Section -->
+    <section id="catalog" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 text-center mb-12">
+            <h2 class="text-4xl font-black mb-4 uppercase">Выбери свою идеальную квартиру</h2>
+            <div class="flex justify-center gap-4 flex-wrap">
+                <button onclick="filterType('all')" class="px-6 py-2 rounded-full border-2 border-gray-200 hover:border-accent font-bold transition">Все</button>
+                <button onclick="filterType('studio')" class="px-6 py-2 rounded-full border-2 border-gray-200 hover:border-accent font-bold transition">Студии</button>
+                <button onclick="filterType('1k')" class="px-6 py-2 rounded-full border-2 border-gray-200 hover:border-accent font-bold transition">1-комнатные</button>
+                <button onclick="filterType('2k')" class="px-6 py-2 rounded-full border-2 border-gray-200 hover:border-accent font-bold transition">2-комнатные</button>
+            </div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 grid md:grid-cols-3 gap-8" id="apartment-grid">
+            <!-- Card 1 -->
+            <div class="bg-gray-50 p-6 rounded-3xl border border-gray-100 hover:shadow-2xl transition" data-type="studio">
+                <div class="aspect-square bg-white rounded-2xl mb-6 p-4">
+                    <img src="https://cdn-icons-png.flaticon.com/512/2311/2311992.png" class="w-full h-full object-contain opacity-50" alt="План">
+                </div>
+                <div class="flex justify-between items-start mb-4">
+                    <div>
+                        <h4 class="text-2xl font-bold">Студия 28.5 м²</h4>
+                        <p class="text-gray-500">1 очередь, Секция А</p>
+                    </div>
+                    <span class="bg-green-100 text-green-700 px-3 py-1 rounded-full text-xs font-bold uppercase">Свободна</span>
+                </div>
+                <p class="text-3xl font-black text-graphite mb-6">3 450 000 ₽</p>
+                <button onclick="openModal()" class="w-full py-4 bg-graphite text-white rounded-xl font-bold hover:bg-accent transition">Узнать наличие</button>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="bg-gray-50 p-6 rounded-3xl border border-gray-100 hover:shadow-2xl transition" data-type="1k">
+                <div class="aspect-square bg-white rounded-2xl mb-6 p-4">
+                    <img src="https://cdn-icons-png.flaticon.com/512/2311/2311992.png" class="w-full h-full object-contain opacity-50" alt="План">
+                </div>
+                <div class="flex justify-between items-start mb-4">
+                    <div>
+                        <h4 class="text-2xl font-bold">1-к квартира 42 м²</h4>
+                        <p class="text-gray-500">1 очередь, Секция Б</p>
+                    </div>
+                    <span class="bg-orange-100 text-orange-700 px-3 py-1 rounded-full text-xs font-bold uppercase">Бронь</span>
+                </div>
+                <p class="text-3xl font-black text-graphite mb-6">4 820 000 ₽</p>
+                <button onclick="openModal()" class="w-full py-4 bg-graphite text-white rounded-xl font-bold hover:bg-accent transition">Узнать наличие</button>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="bg-gray-50 p-6 rounded-3xl border border-gray-100 hover:shadow-2xl transition" data-type="2k">
+                <div class="aspect-square bg-white rounded-2xl mb-6 p-4">
+                    <img src="https://cdn-icons-png.flaticon.com/512/2311/2311992.png" class="w-full h-full object-contain opacity-50" alt="План">
+                </div>
+                <div class="flex justify-between items-start mb-4">
+                    <div>
+                        <h4 class="text-2xl font-bold">2-к квартира 64 м²</h4>
+                        <p class="text-gray-500">1 очередь, Секция Г</p>
+                    </div>
+                    <span class="bg-green-100 text-green-700 px-3 py-1 rounded-full text-xs font-bold uppercase">Свободна</span>
+                </div>
+                <p class="text-3xl font-black text-graphite mb-6">6 150 000 ₽</p>
+                <button onclick="openModal()" class="w-full py-4 bg-graphite text-white rounded-xl font-bold hover:bg-accent transition">Узнать наличие</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Finance & Trade-in -->
+    <section id="finance" class="py-20 bg-gray-100">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <div class="bg-white p-10 rounded-3xl shadow-xl">
+                    <h3 class="text-3xl font-bold mb-8">Калькулятор выгоды</h3>
+                    <div class="space-y-6">
+                        <div>
+                            <label class="block text-sm font-bold text-gray-500 mb-2 uppercase">Стоимость жилья (₽)</label>
+                            <input type="range" min="3000000" max="10000000" step="100000" value="4500000" class="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer accent-orange-600" id="priceRange">
+                            <div class="text-right font-bold mt-2" id="priceValue">4 500 000 ₽</div>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-bold text-gray-500 mb-2 uppercase">Первый взнос (15%)</label>
+                            <div class="text-2xl font-bold" id="depositValue">675 000 ₽</div>
+                        </div>
+                        <div class="p-6 bg-accent/10 rounded-2xl border border-accent/20">
+                            <p class="text-sm font-bold text-gray-600 uppercase">Ежемесячный платеж:</p>
+                            <p class="text-4xl font-black text-accent" id="monthlyPayment">28 450 ₽/мес</p>
+                        </div>
+                        <button onclick="openModal()" class="w-full py-5 bg-accent text-white rounded-xl font-black text-lg shadow-lg">Одобрить ипотеку за 5 минут</button>
+                    </div>
+                </div>
+                <div>
+                    <span class="inline-block bg-white px-4 py-1 rounded-full text-sm font-bold mb-6 text-accent border border-accent">ПРОГРАММА ТРЕЙД-ИН</span>
+                    <h2 class="text-5xl font-black mb-6">Ваша старая квартира — первый взнос в «Ониксе».</h2>
+                    <p class="text-xl text-gray-600 mb-8 leading-relaxed">Бесплатная оценка вашей недвижимости за 24 часа. Живите в старой квартире до момента получения ключей в новом доме!</p>
+                    <ul class="space-y-4 mb-10">
+                        <li class="flex items-center gap-3 font-bold"><span class="bg-green-500 text-white rounded-full p-1 text-xs">✔</span> Выкуп за 90% от рыночной цены</li>
+                        <li class="flex items-center gap-3 font-bold"><span class="bg-green-500 text-white rounded-full p-1 text-xs">✔</span> Юридическое сопровождение бесплатно</li>
+                        <li class="flex items-center gap-3 font-bold"><span class="bg-green-500 text-white rounded-full p-1 text-xs">✔</span> Переезд за наш счет</li>
+                    </ul>
+                    <button onclick="openModal()" class="px-10 py-5 border-4 border-graphite rounded-2xl font-black text-lg hover:bg-graphite hover:text-white transition">Заявка на оценку</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal Form -->
+    <div id="modal" class="fixed inset-0 bg-black/80 z-[100] hidden items-center justify-center p-4">
+        <div class="bg-white max-w-md w-full rounded-3xl p-10 relative">
+            <button onclick="closeModal()" class="absolute top-6 right-6 text-gray-400 hover:text-black text-2xl">✕</button>
+            <h3 class="text-2xl font-black mb-2 uppercase">Успейте забронировать</h3>
+            <p class="text-gray-500 mb-8">Оставьте телефон, и мы закрепим за вами текущую цену на 3 дня.</p>
+            <form class="space-y-4" onsubmit="event.preventDefault(); alert('Заявка принята! Мы перезвоним вам в течение 5 минут.'); closeModal();">
+                <input type="text" placeholder="Ваше имя" required class="w-full px-6 py-4 bg-gray-100 rounded-xl focus:ring-2 ring-accent outline-none font-medium">
+                <input type="tel" placeholder="+7 (___) ___-__-__" required class="w-full px-6 py-4 bg-gray-100 rounded-xl focus:ring-2 ring-accent outline-none font-medium">
+                <button type="submit" class="w-full py-5 bg-accent text-white rounded-xl font-black text-lg shadow-xl uppercase tracking-wider">Отправить заявку</button>
+            </form>
+            <p class="text-[10px] text-center text-gray-400 mt-6">Нажимая кнопку, вы соглашаетесь с политикой конфиденциальности</p>
+        </div>
+    </div>
+
+    <!-- Scripting -->
+    <script>
+        function openModal() { document.getElementById('modal').style.display = 'flex'; }
+        function closeModal() { document.getElementById('modal').style.display = 'none'; }
+
+        // Filter Logic
+        function filterType(type) {
+            const cards = document.querySelectorAll('#apartment-grid > div');
+            cards.forEach(card => {
+                if (type === 'all' || card.dataset.type === type) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        // Simple Mortgage Calc Logic
+        const range = document.getElementById('priceRange');
+        const priceVal = document.getElementById('priceValue');
+        const depositVal = document.getElementById('depositValue');
+        const monthlyVal = document.getElementById('monthlyPayment');
+
+        range.addEventListener('input', (e) => {
+            const val = parseInt(e.target.value);
+            priceVal.innerText = val.toLocaleString() + ' ₽';
+            const dep = Math.round(val * 0.15);
+            depositVal.innerText = dep.toLocaleString() + ' ₽';
+            const payment = Math.round((val - dep) / 180); // Упрощенно на 15 лет
+            monthlyVal.innerText = payment.toLocaleString() + ' ₽/мес';
+        });
+    </script>
+</body>
+</html>
